@@ -21,7 +21,10 @@ test.describe('mobile device', { tag: '@mobile' }, () => {
   test.use(pixel7);
 
   test('has a phone sized viewport and touch', async ({ page, isMobile, browserName }) => {
-    test.skip(browserName === 'firefox', 'Firefox does not support isMobile emulation');
+    // Pixel 7 is an Android (Chromium) device. Firefox does not support isMobile,
+    // and WebKit's touch emulation on Linux is unreliable, so we only run it on Chromium.
+    // For Safari on iPhone use devices['iPhone 15'] in a WebKit project instead.
+    test.skip(browserName !== 'chromium', 'Android device emulation is Chromium only here');
     await page.goto('/shop.html');
     const size = page.viewportSize()!;
     expect(size.width).toBeLessThan(500);
