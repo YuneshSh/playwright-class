@@ -9,8 +9,8 @@ All tests run against a tiny local demo app (`demo-app/`) that Playwright starts
 ## Quick start
 
 ```bash
-git clone https://github.com/YuneshSh/playwright-interview-prep.git
-cd playwright-interview-prep
+git clone https://github.com/YuneshSh/playwright-class.git
+cd playwright-class
 npm install
 npx playwright install          # downloads Chromium, Firefox and WebKit
 
