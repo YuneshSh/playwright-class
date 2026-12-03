@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Shop | Demo Store</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a href="/">Demo Store</a><span>Cart: <span data-testid="cart-count">0</span></span></header>
+<main>
+  <h1>Products</h1>
+  <p id="status" role="status">Loading products...</p>
+  <div class="grid" id="products"></div>
+</main>
+<script>
+  let cart = 0;
+  (async () => {
+    const status = document.getElementById('status');
+    try {
+      const res = await fetch('/api/products' + location.search.replace('?', '?'));
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const products = await res.json();
+      status.textContent = products.length ? `${products.length} products` : 'No products found';
+      const grid = document.getElementById('products');
+      for (const p of products) {
+        const card = document.createElement('article');
+        card.className = 'card'; card.setAttribute('data-testid', 'product-card');
+        card.innerHTML = `<h2>${p.name}</h2><p class="price">$${p.price.toFixed(2)}</p>`;
+        const btn = document.createElement('button');
+        btn.textContent = p.stock > 0 ? 'Add to cart' : 'Sold out';
+        btn.disabled = p.stock === 0;
+        btn.onclick = () => { cart++; document.querySelector('[data-testid="cart-count"]').textContent = cart; btn.textContent = 'Added'; btn.disabled = true; };
+        card.append(btn);
+        grid.append(card);
+      }
+    } catch (e) {
+      status.textContent = 'Could not load products. Please try again later.';
+      status.className = 'error';
+    }
+  })();
+</script>
+</body>
+</html>

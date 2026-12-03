@@ -1,0 +1,7 @@
+[
+  { "username": "standard_user", "password": "secret_sauce", "expected": "Welcome, Standard User!" },
+  { "username": "admin_user", "password": "admin_pass", "expected": "Welcome, Admin User!" },
+  { "username": "locked_user", "password": "secret_sauce", "error": "Sorry, this user has been locked out" },
+  { "username": "standard_user", "password": "wrong", "error": "Username and password do not match any user" },
+  { "username": "", "password": "", "error": "Username and password do not match any user" }
+]

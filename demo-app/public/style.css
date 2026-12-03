@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d2330; }
+header { background: #2d4a7a; color: #fff; padding: 12px 24px; display: flex; gap: 16px; align-items: center; }
+header a { color: #fff; }
+main { max-width: 860px; margin: 24px auto; padding: 0 16px; }
+.card { background: #fff; border: 1px solid #dde2ea; border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+button { cursor: pointer; padding: 6px 12px; border-radius: 6px; border: 1px solid #2d4a7a; background: #2d4a7a; color: #fff; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+button.secondary { background: #fff; color: #2d4a7a; }
+input, select { padding: 6px 8px; border: 1px solid #b9c2d0; border-radius: 6px; }
+.error { color: #b3261e; }
+.hidden { display: none; }
+li.completed label { text-decoration: line-through; color: #888; }
+.tooltip { visibility: hidden; background: #333; color: #fff; padding: 4px 8px; border-radius: 4px; margin-left: 8px; }
+.has-tooltip:hover + .tooltip { visibility: visible; }

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Todos | Demo Store</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a href="/">Demo Store</a></header>
+<main>
+  <section class="card">
+    <h1>Todos</h1>
+    <input placeholder="What needs to be done?" aria-label="New todo" id="new-todo">
+    <ul id="todo-list" aria-label="Todo items"></ul>
+    <footer>
+      <span data-testid="todo-count">0 items left</span>
+      <nav aria-label="Filters">
+        <a href="#/" class="filter">All</a>
+        <a href="#/active" class="filter">Active</a>
+        <a href="#/completed" class="filter">Completed</a>
+      </nav>
+      <button class="secondary" id="clear-completed">Clear completed</button>
+    </footer>
+  </section>
+</main>
+<script>
+  let items = [];
+  const list = document.getElementById('todo-list');
+  const filter = () => location.hash.replace('#/', '') || 'all';
+  function render() {
+    list.innerHTML = '';
+    items
+      .filter((t) => filter() === 'all' || (filter() === 'active' ? !t.done : t.done))
+      .forEach((t) => {
+        const li = document.createElement('li');
+        li.dataset.testid = 'todo-item';
+        li.setAttribute('data-testid', 'todo-item');
+        if (t.done) li.className = 'completed';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox'; cb.checked = t.done; cb.setAttribute('aria-label', 'Toggle ' + t.title);
+        cb.onchange = () => { t.done = cb.checked; render(); };
+        const label = document.createElement('label'); label.textContent = t.title;
+        const del = document.createElement('button'); del.textContent = 'Delete'; del.className = 'secondary';
+        del.setAttribute('aria-label', 'Delete ' + t.title);
+        del.onclick = () => { items = items.filter((x) => x !== t); render(); };
+        li.append(cb, ' ', label, ' ', del);
+        list.append(li);
+      });
+    const left = items.filter((t) => !t.done).length;
+    document.querySelector('[data-testid="todo-count"]').textContent = `${left} item${left === 1 ? '' : 's'} left`;
+  }
+  document.getElementById('new-todo').addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' || !e.target.value.trim()) return;
+    items.push({ title: e.target.value.trim(), done: false });
+    e.target.value = '';
+    render();
+  });
+  document.getElementById('clear-completed').onclick = () => { items = items.filter((t) => !t.done); render(); };
+  window.addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

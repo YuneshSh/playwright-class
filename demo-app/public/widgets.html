@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Widgets | Demo Store</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a href="/">Demo Store</a></header>
+<main>
+  <section class="card" aria-labelledby="dialogs-h">
+    <h2 id="dialogs-h">Dialogs</h2>
+    <button id="alert-btn">Show alert</button>
+    <button id="confirm-btn">Delete account</button>
+    <button id="prompt-btn">Rename</button>
+    <p id="dialog-result" role="status"></p>
+  </section>
+
+  <section class="card" aria-labelledby="tabs-h">
+    <h2 id="tabs-h">New tab</h2>
+    <a href="/new-tab.html" target="_blank">Open help center</a>
+  </section>
+
+  <section class="card" aria-labelledby="frame-h">
+    <h2 id="frame-h">iframe</h2>
+    <iframe src="/frame.html" title="Newsletter" width="100%" height="100"></iframe>
+  </section>
+
+  <section class="card" aria-labelledby="files-h">
+    <h2 id="files-h">Files</h2>
+    <a href="/api/download">Download report</a>
+    <p><label for="upload">Upload avatar</label> <input id="upload" type="file" multiple></p>
+    <p id="upload-result" role="status"></p>
+  </section>
+
+  <section class="card" aria-labelledby="dynamic-h">
+    <h2 id="dynamic-h">Dynamic content</h2>
+    <button id="load-btn">Load message</button>
+    <p id="slow-message" data-testid="slow-message" hidden>Data loaded successfully</p>
+    <p><label><input type="checkbox" id="terms"> I accept the terms</label></p>
+    <button id="submit-btn" disabled>Submit</button>
+    <p><label for="country">Country</label>
+      <select id="country"><option value="">--</option><option value="lk">Sri Lanka</option><option value="in">India</option><option value="us">United States</option></select></p>
+    <p><span class="has-tooltip" tabindex="0">Hover me</span><span class="tooltip" role="tooltip">Helpful tip</span></p>
+    <p>Local time: <span data-testid="clock"></span></p>
+  </section>
+</main>
+<script>
+  const result = document.getElementById('dialog-result');
+  document.getElementById('alert-btn').onclick = () => { alert('Hello from alert'); result.textContent = 'Alert closed'; };
+  document.getElementById('confirm-btn').onclick = () => {
+    result.textContent = confirm('Are you sure?') ? 'Account deleted' : 'Cancelled';
+  };
+  document.getElementById('prompt-btn').onclick = () => {
+    const name = prompt('New name?', 'guest');
+    result.textContent = name === null ? 'Rename cancelled' : 'Renamed to ' + name;
+  };
+  document.getElementById('upload').onchange = (e) => {
+    document.getElementById('upload-result').textContent =
+      'Uploaded: ' + [...e.target.files].map((f) => f.name).join(', ');
+  };
+  // Element that appears after a delay: perfect for demonstrating auto-waiting.
+  document.getElementById('load-btn').onclick = () => {
+    setTimeout(() => (document.getElementById('slow-message').hidden = false), 1500);
+  };
+  document.getElementById('terms').onchange = (e) => (document.getElementById('submit-btn').disabled = !e.target.checked);
+  const tick = () => (document.querySelector('[data-testid="clock"]').textContent = new Date().toISOString());
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>

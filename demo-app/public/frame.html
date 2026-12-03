@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Embedded newsletter</title><link rel="stylesheet" href="/style.css"></head>
+<body style="background:#fff">
+  <form id="newsletter" style="padding:12px">
+    <label for="email">Email</label> <input id="email" type="email">
+    <button type="submit">Subscribe</button>
+    <p id="msg" role="status"></p>
+  </form>
+  <script>
+    newsletter.onsubmit = (e) => { e.preventDefault(); msg.textContent = 'Subscribed ' + email.value; };
+  </script>
+</body>
+</html>

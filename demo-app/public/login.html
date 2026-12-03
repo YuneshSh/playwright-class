@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Login | Demo Store</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><a href="/">Demo Store</a></header>
+<main>
+  <form class="card" id="login-form" aria-label="Login form">
+    <h1>Sign in</h1>
+    <p><label for="username">Username</label><br><input id="username" name="username" autocomplete="username"></p>
+    <p><label for="password">Password</label><br><input id="password" name="password" type="password" autocomplete="current-password"></p>
+    <button type="submit">Log in</button>
+    <p role="alert" class="error" data-testid="login-error"></p>
+  </form>
+</main>
+<script>
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const error = document.querySelector('[data-testid="login-error"]');
+    error.textContent = '';
+    const res = await fetch('/api/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username: username.value, password: password.value }),
+    });
+    const body = await res.json();
+    if (!res.ok) { error.textContent = body.error; return; }
+    localStorage.setItem('user', JSON.stringify(body.user));
+    location.href = '/dashboard.html';
+  });
+</script>
+</body>
+</html>
